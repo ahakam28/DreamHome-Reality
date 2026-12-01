@@ -2,19 +2,16 @@ const header = document.getElementById("header");
 const clickToTop = document.getElementById("click-to-top");
 
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 500) {
-    header.classList.remove("-translate-y-full");
-    header.classList.add("translate-y-0", "shadow-lg");
+  if (window.scrollY > 50) {
+    header.classList.add("shadow-2xl")
+  }else{
+    header.classList.remove("shadow-2xl")
+  }
 
+  if (window.scrollY > 500) {
     clickToTop.classList.remove("opacity-0");
     clickToTop.classList.add("opacity-100");
-  } else if (window.scrollY < 50) {
-    header.classList.remove("-translate-y-full");
-    header.classList.remove("translate-y-0", "shadow-lg");
   } else {
-    header.classList.add("-translate-y-full");
-    header.classList.remove("translate-y-0", "shadow-lg");
-
     clickToTop.classList.add("opacity-0");
     clickToTop.classList.remove("opacity-100");
   }

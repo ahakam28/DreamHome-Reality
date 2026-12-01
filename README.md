@@ -1,8 +1,8 @@
-# 🏡 DreamHome Realty
+# 🏡 DreamHome Reality
 
 A modern and responsive real estate website designed to showcase properties, explore listings, and create a smooth browsing experience.
 
-DreamHome Realty is a front-end web development project built with HTML, Tailwind CSS, and JavaScript. It focuses on clean layouts, responsive design, interactive components, and smooth animations.
+DreamHome Reality is a front-end web development project built with HTML, Tailwind CSS, and JavaScript. It focuses on clean layouts, responsive design, interactive components, and smooth animations.
 
 ## ✨ Features
 
@@ -31,7 +31,7 @@ DreamHome Realty is a front-end web development project built with HTML, Tailwin
 ## 📂 Project Structure
 
 ```text
-DreamHome-Realty/
+DreamHome-Reality/
 │
 ├── index.html
 ├── script.js
@@ -50,13 +50,13 @@ Follow these steps to run the project locally.
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/ahakam28/DreamHome-Realty
+git clone https://github.com/ahakam28/DreamHome-Reality
 ```
 
 **2. Open the project folder**
 
 ```bash
-cd DreamHome-Realty
+cd DreamHome-Reality
 ```
 
 **3. Run the project**
