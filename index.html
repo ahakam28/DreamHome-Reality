@@ -34,11 +34,18 @@
       }
     </style>
   </head>
-  <body class="bg-gray-50 text-slate-800">
+  <body class="bg-gray-50 text-slate-800 relative">
+    <!-- click to top -->
+    <div
+      id="click-to-top"
+      class="flex items-center justify-center p-2 size-10 bg-sky-500 text-white bottom-10 right-10 z-100 text-xl font-thin rounded-md cursor-pointer fixed opacity-0 transition-all duration-300"
+    >
+      <i class="fa-solid fa-angle-up"></i>
+    </div>
     <!-- Header Section Start -->
     <header
       id="header"
-      class="relative bg-white z-20 transition-all duration-150"
+      class="fixed top-0 left-0 w-full z-20 bg-white transition-transform duration-300 ease-in-out"
     >
       <div class="mx-auto py-5 px-8 flex justify-between items-center">
         <!-- Menu Icon -->
@@ -348,20 +355,20 @@
       <div
         class="p-3 sm:p-3 rounded-xl bg-white shadow-sm sm:size-18 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-green-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-400"
       >
-        <i class="fa-solid fa-cart-shopping text:lg sm:text-2xl"></i>
+        <i class="fa-solid fa-cart-shopping text-lg sm:text-2xl"></i>
         <h2 class="text-[8px] sm:text-xs font-semibold">Buy now</h2>
       </div>
 
       <div
         class="p-3 rounded-xl bg-white shadow-sm sm:size-18 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all duration-150 hover:bg-slate-600 hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-600 hover:text-white"
       >
-        <i class="fa-solid fa-folder-open text:lg sm:text-2xl"></i>
-        <h2 class="text-[8px] sm:text-xs font-semibold">Tampaltes</h2>
+        <i class="fa-solid fa-folder-open text-lg sm:text-2xl"></i>
+        <h2 class="text-[8px] sm:text-xs font-semibold">Templates</h2>
       </div>
     </div>
 
     <!-- hero section -->
-    <section class="mx-auto py-5 px-8">
+    <section class="mx-auto py-5 px-8 pt-20">
       <div
         class="bg-[url('images/miami-beach-view-scaled.jpg')] bg-cover bg-center bg-no-repeat h-185 rounded-3xl relative overflow-hidden flex items-center justify-center"
       >
@@ -370,7 +377,7 @@
 
         <!-- Body -->
         <div
-          class="container mx-auto absolute z-10 flex justify-between items-center flex-col lg:flex-row gap-10"
+          class="container mx-auto absolute z-10 flex justify-between items-center flex-col lg:flex-row gap-10 px-8"
         >
           <!-- Details -->
           <div
@@ -734,8 +741,6 @@
 
         <!-- overflow content -->
         <div
-          data-aos="fade-left"
-          data-aos-duration="1500"
           id="aboutOverFlow"
           class="lg:w-[70%] bg-white rounded-lg shadow-xl mt-10 lg:mt-0 bottom-0 right-0 lg:absolute"
         >
@@ -2472,17 +2477,17 @@
               >Inquiry Type</label
             >
             <select
-              name=""
+              name="inquiryType"
               id="Inquiry-Type"
               class="px-3 py-2 rounded-full border-gray-300 border-2 text-gray-500 font-semibold capitalize outline-none"
               title="Inquiry Type"
             >
               <option value="" selected>Select</option>
-              <option value="">Purchase</option>
-              <option value="">Rent</option>
-              <option value="">Sell</option>
-              <option value="">Evalutaion</option>
-              <option value="">Mortgage</option>
+              <option value="purchase">Purchase</option>
+              <option value="rent">Rent</option>
+              <option value="sell">Sell</option>
+              <option value="evaluation">Evaluation</option>
+              <option value="mortgage">Mortgage</option>
             </select>
           </div>
 
@@ -2500,8 +2505,8 @@
               title="Your Information"
             >
               <option value="" selected>I'm a</option>
-              <option value="">I'm a real estate agent</option>
-              <option value="">I'm a property owner</option>
+              <option value="agent">I'm a real estate agent</option>
+              <option value="owner">I'm a property owner</option>
             </select>
 
             <div class="flex gap-2 w-full">
@@ -2527,8 +2532,8 @@
               name=""
               id=""
               class="px-3 py-2 rounded-full border-gray-300 border-2 text-gray-500 font-semibold outline-none"
-              placeholder="Email Adress"
-              title="Email Adress"
+              placeholder="Email Address"
+              title="Email Address"
             />
           </div>
 
@@ -2540,18 +2545,18 @@
               >Property Details</label
             >
             <select
-              name=""
-              id="Inquiry-Type"
+              name="propertyType"
+              id="Property-Details"
               class="px-3 py-2 rounded-full border-gray-300 border-2 text-gray-500 font-semibold outline-none"
               title="YProperty Details"
             >
               <option value="" selected>Select type</option>
-              <option value="">Apartment</option>
-              <option value="">Office</option>
-              <option value="">Shop</option>
-              <option value="">Single family</option>
-              <option value="">Studio</option>
-              <option value="">Villa</option>
+              <option value="apartment">Apartment</option>
+              <option value="office">Office</option>
+              <option value="shop">Shop</option>
+              <option value="single-family">Single family</option>
+              <option value="studio">Studio</option>
+              <option value="villa">Villa</option>
             </select>
 
             <div class="flex gap-2 w-full">
@@ -2623,7 +2628,9 @@
     <section class="py-20">
       <div class="container mx-auto px-8">
         <!-- body -->
-        <div class="flex flex-col lg:flex-row items-center justify-between text-center lg:text-left">
+        <div
+          class="flex flex-col lg:flex-row items-center justify-between text-center lg:text-left"
+        >
           <!-- titles -->
           <div
             data-aos="fade-right"
@@ -2908,7 +2915,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -2949,7 +2955,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -2992,7 +2997,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3035,7 +3039,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Layer_1"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3093,7 +3096,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Layer_1"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3127,7 +3129,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3164,7 +3165,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3201,7 +3201,6 @@
                   class="text-sky-500 fill-current"
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
-                  id="Regular"
                   x="0px"
                   y="0px"
                   viewBox="0 0 24 24"
@@ -3242,10 +3241,12 @@
     </section>
 
     <!-- Insights & Real Estate News -->
-    <section class="py-20 mb-200">
+    <section class="py-20">
       <div class="container mx-auto px-8">
         <!-- body -->
-        <div class="flex flex-col lg:flex-row gap-3 text-center lg:text-left items-center justify-between">
+        <div
+          class="flex flex-col lg:flex-row gap-3 text-center lg:text-left items-center justify-between"
+        >
           <!-- titles -->
           <div
             data-aos="fade-right"
@@ -3450,6 +3451,285 @@
       </div>
     </section>
 
+    <!-- Know What Your Home Is Worth Today -->
+    <section class="mb-10">
+      <div
+        class="container mx-auto px-8 w-full min-h-[560px] bg-[url('./images/AdobeStock_866670044.jpg')] bg-no-repeat bg-cover bg-center rounded-lg overflow-hidden relative flex items-center justify-center shadow-2xl"
+      >
+        <!-- Shade -->
+        <div class="absolute inset-0 bg-black/60"></div>
+
+        <!-- Body -->
+        <div class="relative z-10 text-white max-w-2xl py-16 text-center">
+          <h2 class="text-3xl md:text-4xl font-bold">
+            Know What Your Home Is Worth Today
+          </h2>
+
+          <h3 class="text-base leading-relaxed mt-3">
+            Thinking about selling or just curious about your home’s value? Get
+            a professional, no-obligation valuation backed by real market
+            insights—fast, accurate, and 100% free.
+          </h3>
+
+          <button class="btn btn-info rounded-full mt-6 text-white">
+            Get a Free Valuation
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white">
+      <div class="container mx-auto px-8 py-4 h-100 flex flex-col">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <img src="./images/Houzez-logo.svg" alt="" class="size-30 mt-0" />
+          </div>
+
+          <div
+            class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 max-sm:-mt-8"
+          >
+            <div class="flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp"></i
+              ><span
+                class="text-sm hover:text-sky-500 transition-all duration-200"
+                >Call us free (987) 654 3210</span
+              >
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-regular fa-envelope-open"></i
+              ><span
+                class="text-sm hover:text-sky-500 transition-all duration-200"
+                >info@email.com</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col lg:flex-row justify-between gap-10 pt-8 pb-10 border-t border-b border-b-gray-300 border-t-gray-300"
+        >
+          <div class="flex flex-wrap justify-between gap-10 w-full">
+            <div>
+              <h2 class="text-xl font-bold mb-4">Explore</h2>
+              <ul class="text-gray-500 text-sm flex flex-col gap-2">
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >For Rent</span
+                    >
+                    (15)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >For Sale</span
+                    >
+                    (26)</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold mb-4">Neighborhoods</h2>
+              <ul class="text-gray-500 text-sm flex flex-col gap-2">
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Downtown</span
+                    >
+                    (9)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >North Beach</span
+                    >
+                    (8)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >South Beach</span
+                    >
+                    (20)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Surfside</span
+                    >
+                    (4)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Wynwood</span
+                    >
+                    (2)</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 class="text-xl font-bold mb-4">Types</h2>
+              <ul class="text-gray-500 text-sm flex flex-col gap-2">
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Apartment</span
+                    >
+                    (15)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Office</span
+                    >
+                    (8)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Shop</span
+                    >
+                    (1)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Single Family</span
+                    >
+                    (14)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Studio</span
+                    >
+                    (6)</a
+                  >
+                </li>
+                <li>
+                  <a href=""
+                    ><i class="fa-solid fa-arrow-right-long"></i
+                    ><span
+                      class="hover:text-sky-500 transition-all duration-100 ml-1"
+                      >Villa</span
+                    >
+                    (9)</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div>
+              <h2 class="text-xl font-bold">Newsletter Sign-up</h2>
+              <p class="text-sm text-gray-500 mt-1">
+                Get fresh property updates and expert tips straight to your
+                inbox.
+              </p>
+            </div>
+            <div class="mt-4 mb-3">
+              <label
+                for=""
+                class="border border-gray-300 py-3 sm:py-1 px-2 rounded-2xl sm:rounded-full flex flex-col sm:flex-row items-center"
+              >
+                <input
+                  type="email"
+                  name=""
+                  id=""
+                  class="rounded-l-full border-none focus:outline-1 focus:outline-gray-300 text-gray-500 px-3 py-2 w-full text-sm font-semibold"
+                  placeholder="Email Address"
+                />
+                <button
+                  class="btn btn-info text-white rounded-full px-10 max-sm:w-full"
+                >
+                  Submit
+                </button>
+              </label>
+            </div>
+            <div>
+              <i
+                class="fa-brands fa-facebook cursor-pointer text-sky-500 text-xl"
+              ></i>
+              <i
+                class="fa-brands fa-square-youtube cursor-pointer text-red-500 text-xl"
+              ></i>
+              <i
+                class="fa-brands fa-instagram cursor-pointer text-blue-500 text-xl"
+              ></i>
+              <i
+                class="fa-brands fa-square-x-twitter cursor-pointer text-xl"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row gap-2 items-center justify-between text-sm text-gray-500 py-8"
+        >
+          <h2>
+            ©
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=ahakamhossain956@gmail.com&su=Hello%20Ahakam&body=Hello%20Ahakam%2C%0A%0AI%20want%20to%20contact%20you."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold hover:text-sky-500 transition-all duration-150 cursor-pointer"
+            >
+              Ahakam Hossain
+            </a>
+
+            - All rights reserved
+          </h2>
+          <div class="flex gap-5">
+            <p>Privacy Policy</p>
+            <p>Terms and Conditions</p>
+          </div>
+        </div>
+      </div>
+    </footer>
     <script src="./script.js"></script>
     <script>
       AOS.init();

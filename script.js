@@ -1,17 +1,30 @@
 const header = document.getElementById("header");
+const clickToTop = document.getElementById("click-to-top");
 
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 200) {
-    header.classList.remove("relative");
-    header.classList.add("sticky");
-    header.classList.add("top-0");
-    header.classList.add("shadow-lg");
+  if (window.scrollY > 500) {
+    header.classList.remove("-translate-y-full");
+    header.classList.add("translate-y-0", "shadow-lg");
+
+    clickToTop.classList.remove("opacity-0");
+    clickToTop.classList.add("opacity-100");
+  } else if (window.scrollY < 50) {
+    header.classList.remove("-translate-y-full");
+    header.classList.remove("translate-y-0", "shadow-lg");
   } else {
-    header.classList.add("relative");
-    header.classList.remove("sticky");
-    header.classList.remove("top-0");
-    header.classList.remove("shadow-lg");
+    header.classList.add("-translate-y-full");
+    header.classList.remove("translate-y-0", "shadow-lg");
+
+    clickToTop.classList.add("opacity-0");
+    clickToTop.classList.remove("opacity-100");
   }
+});
+
+clickToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 });
 
 const menuIcon = document.getElementById("menu-icon");
@@ -408,4 +421,4 @@ const observer = new IntersectionObserver(
   },
 );
 
-// observer.observe(aboutOverFlow);
+observer.observe(aboutOverFlow);
